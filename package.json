@@ -1,0 +1,19 @@
+{
+  "name": "groundedness-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic verification engine for checking whether AI-generated claims are grounded in a source document.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

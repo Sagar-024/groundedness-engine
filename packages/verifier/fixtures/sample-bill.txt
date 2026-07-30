@@ -1,0 +1,62 @@
+SEC. 101. SHORT TITLE; PURPOSE.
+
+This Act may be cited as the "Clean Water Protection Act of 2026".
+The purpose of this Act is to protect and restore the quality of the nation's water resources.
+
+SEC. 102. DEFINITIONS.
+
+For purposes of this Act—
+(a) "Administrator" means the Administrator of the Environmental Protection Agency.
+(b) "waters of the United States" includes all navigable waters, tributaries, and wetlands.
+(c) "permit" means any authorization, license, or exemption issued under this Act.
+
+SEC. 103. EFFLUENT STANDARDS.
+
+(a) IN GENERAL.—The Administrator shall, within 180 days of enactment, establish effluent standards for all categories of industrial sources.
+(b) REVIEW.—The Administrator shall review and, if necessary, revise such standards at least every five years.
+
+§ 201. WATER QUALITY STANDARDS.
+
+(a) REQUIREMENT.—Each State shall adopt water quality standards for all waters within its jurisdiction.
+(b) CONTENT.—Such standards shall include—
+    (1) designated uses for each water body;
+    (2) water quality criteria to protect such uses; and
+    (3) an antidegradation policy.
+
+§ 202. MONITORING AND REPORTING.
+
+(a) REPORTING.—Any entity discharging pollutants into waters of the United States shall submit quarterly reports to the Administrator.
+(b) CONTENT.—Each report shall include—
+    (1) the volume of discharge;
+    (2) the types and concentrations of pollutants; and
+    (3) any corrective actions taken during the reporting period.
+
+Section 301. PERMITS.
+
+(a) IN GENERAL.—No person shall discharge any pollutant into waters of the United States without a permit issued under this section.
+(b) TIMING.—The Administrator shall act on all permit applications within 180 days of receipt.
+(c) CONDITIONS.—Permits issued under this section shall include such conditions as the Administrator determines necessary to protect water quality.
+
+Section 302. ENFORCEMENT.
+
+(a) CIVIL PENALTIES.—Any person who violates any provision of this Act shall be subject to a civil penalty of not more than $25,000 per day of violation.
+(b) CRIMINAL PENALTIES.—Any person who knowingly violates any provision of this Act shall be guilty of a felony and upon conviction shall be subject to imprisonment for not more than 3 years.
+(c) CITIZEN SUITS.—Any person may commence a civil action on his or her own behalf against any person who is alleged to be in violation of any provision of this Act.
+
+Section 303. FUNDING.
+
+(a) AUTHORIZATION.—There are authorized to be appropriated to the Administrator $500,000,000 for each of fiscal years 2027 through 2031.
+(b) ALLOCATION.—Funds appropriated under this section shall be allocated as follows—
+    (1) 40 percent for water quality monitoring;
+    (2) 30 percent for permit administration; and
+    (3) 30 percent for enforcement activities.
+
+TITLE IV. MISCELLANEOUS
+
+Section 401. SEVERABILITY.
+
+If any provision of this Act, or the application of such provision to any person or circumstance, is held invalid, the remainder of this Act, and the application of such provision to other persons or circumstances, shall not be affected.
+
+Section 402. EFFECTIVE DATE.
+
+This Act shall take effect 90 days after the date of its enactment.
