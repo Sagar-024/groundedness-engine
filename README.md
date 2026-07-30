@@ -1,43 +1,42 @@
 # Groundedness Engine
 
-A deterministic verification engine for checking whether AI-generated claims are actually grounded in a source document.
+A reusable TypeScript library for deterministic structural verification of AI-generated claims against cited source documents.
 
-## The Problem
+## Motivation
 
-Large language models generate text that sounds authoritative but often fabricates citations, misquotes sources, or references sections that don't exist. When an LLM produces a legal memo, research summary, or policy brief, there's no automatic way to know which claims are real and which are hallucinated.
+LLMs can generate convincing claims with citations and quoted text. Before a downstream system trusts those claims, it needs a fast way to verify that:
 
-Current solutions use semantic similarity or embeddings to check grounding. These approaches are slow, expensive, non-deterministic, and can be fooled by semantically similar but factually incorrect text.
+- The cited section exists in the source document
+- The model actually saw that section (retrieval trace)
+- The quoted evidence appears verbatim in that section
 
-## Why This Exists
-
-You need to know if an AI's output is trustworthy — quickly, cheaply, and deterministically.
-
-This engine does exactly one thing: it checks whether a claim's citation and quoted excerpt actually appear in the source document. No LLM calls. No embeddings. No fuzzy matching. Just exact string verification with normalized whitespace.
-
-If the AI quoted the source correctly, the claim passes. If it hallucinated, paraphrased, or cited the wrong section, the claim fails. That's the guarantee.
+Groundedness Engine performs those checks deterministically. It intentionally focuses on structural verification and leaves semantic reasoning to higher-level evaluation systems.
 
 ## How It Works
 
+```mermaid
+flowchart TD
+    A[Source Document] --> B[Section Parser]
+    B --> C[Structured Sections]
+    C --> D[AI Generated Memo]
+    D --> E[Claims with Citations]
+    E --> F[Groundedness Engine]
+    F --> G{4 Ordered Checks}
+    G --> G1[Citation Present?]
+    G1 -->|No| H1[claim_unsupported]
+    G1 -->|Yes| G2[Section Exists?]
+    G2 -->|No| H2[section_not_found]
+    G2 -->|Yes| G3[Section Retrieved?]
+    G3 -->|No| H3[section_not_retrieved]
+    G3 -->|Yes| G4[Quote Matched?]
+    G4 -->|No| H4[quote_mismatch]
+    G4 -->|Yes| H5[verified]
+    H1 --> I[Verification Report]
+    H2 --> I
+    H3 --> I
+    H4 --> I
+    H5 --> I
 ```
-Government Document
-        ↓
-Section Parser
-        ↓
-Structured Sections
-        ↓
-AI Generated Memo (demo only — you provide claims)
-        ↓
-Groundedness Engine
-        ↓
-Verification Report
-```
-
-The engine runs four ordered checks on each claim:
-
-1. **Citation present** — Are `cited_section` and `cited_excerpt` non-empty?
-2. **Section exists** — Does the cited section appear in the document?
-3. **Section retrieved** — Was this section actually passed to the LLM?
-4. **Quote matched** — Is the excerpt an exact substring of the section text?
 
 Checks run in strict order. The first failure determines the verdict.
 
@@ -52,14 +51,51 @@ Checks run in strict order. The first failure determines the verdict.
 **Result:**
 ```
 verdict: quote_mismatch
+
 checks:
-  citationPresent: true
-  sectionExists: true
-  sectionRetrieved: true
-  quoteMatched: false
+  citationPresent:   true
+  sectionExists:     true
+  sectionRetrieved:  true
+  quoteMatched:      false
 ```
 
 The claim cited the correct section and was retrieved, but the quoted excerpt doesn't appear in the text. The AI changed "3 years" to "5 years" — a hallucination the engine caught deterministically.
+
+## Verification Report
+
+```
+Claim: "EPA must respond within 180 days."
+  ✓ Citation Present
+  ✓ Section Exists
+  ✓ Section Retrieved
+  ✓ Quote Matched
+  → verified
+
+Claim: "Violations result in $25,000 per day."
+  ✓ Citation Present
+  ✓ Section Exists
+  ✓ Section Retrieved
+  ✓ Quote Matched
+  → verified
+
+Claim: "Criminal penalties up to 5 years."
+  ✓ Citation Present
+  ✓ Section Exists
+  ✓ Section Retrieved
+  ✗ Quote Matched
+  → quote_mismatch
+
+Groundedness Score: 83% (5/6 claims verified)
+```
+
+## Benchmark
+
+| Check | What it catches | Example |
+|-------|----------------|---------|
+| citation_present | Empty citation fields | LLM says "X is true" with no source |
+| section_not_found | Citation to nonexistent section | LLM cites "Section 999" that doesn't exist |
+| section_not_retrieved | Citation to unseen section | LLM cites a section that wasn't in its context |
+| quote_mismatch | Hallucinated or altered quotes | LLM changes "3 years" to "5 years" |
 
 ## Features
 
@@ -100,6 +136,20 @@ npx tsx cli/verify-claim.ts \
   --doc packages/verifier/fixtures/sample-bill.txt \
   --section 301 \
   --quote "The Administrator shall act on all permit applications within 180 days of receipt."
+```
+
+Output:
+
+```json
+{
+  "verdict": "verified",
+  "checks": {
+    "citationPresent": true,
+    "sectionExists": true,
+    "sectionRetrieved": true,
+    "quoteMatched": true
+  }
+}
 ```
 
 ## Known Limitations
